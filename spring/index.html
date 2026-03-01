@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Fluttershy 💖</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to top, #9be2ff 0%, #d6f7ff 40%, #ffeaf5 100%);
+}
+
+/* Background elements */
+.sun {
+    position: absolute;
+    top: 60px;
+    right: 100px;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #fff4b0, #ffd54d);
+    border-radius: 50%;
+    box-shadow: 0 0 80px #ffe082;
+}
+
+.grass {
+    position: absolute;
+    bottom: 35vh;
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(to top, #43a047, #66bb6a);
+}
+
+.pond {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 35vh;
+    background: radial-gradient(ellipse at center, #7fd8ff 0%, #4cc3f0 60%, #3aaed8 100%);
+    border-top-left-radius: 50% 40%;
+    border-top-right-radius: 50% 40%;
+}
+
+/* Falling flowers */
+.falling {
+    position: absolute;
+    font-size: 30px;
+    animation: fall linear forwards;
+    cursor: pointer;
+}
+
+.flutter-fall {
+    position: absolute;
+    width: 80px;
+    animation: fall linear forwards;
+    cursor: pointer;
+}
+
+@keyframes fall {
+    from { transform: translateY(-10vh) rotate(0deg); }
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Love notes */
+.note {
+    position: absolute;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    font-size: 16px;
+    color: #ff4d88;
+    animation: floatNote 6s ease-in-out forwards;
+}
+
+@keyframes floatNote {
+    0% { transform: translateY(20px); opacity: 0; }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-60px); opacity: 0; }
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    font-size: 28px;
+    color: #ff4d88;
+    transition: 0.4s ease;
+}
+
+.popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,192,203,0.4);
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.4s;
+}
+
+.overlay.show {
+    opacity: 1;
+    pointer-events: all;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+<div class="grass"></div>
+<div class="pond"></div>
+
+<div class="overlay" id="overlay"></div>
+<div class="popup" id="popup">
+🎉 Congratulations! 🎉<br><br>
+You found Fluttershy <br><br>
+Unikalna sii!!!
+</div>
+
+<script>
+const flowers = ["🌸","🌼","🌷","🌺","💮"];
+const loveNotes = [
+"My princesssss",
+"Ur so perfecttt",
+"Obicham te <3",
+"Mnogo si krasiva"
+];
+
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.className = "falling";
+    flower.innerText = flowers[Math.floor(Math.random()*flowers.length)];
+    flower.style.left = Math.random()*100 + "vw";
+    flower.style.animationDuration = (4 + Math.random()*3) + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 7000);
+}
+
+function createFluttershy() {
+    const flutter = document.createElement("img");
+    flutter.src = "fluttershy.png"; // <-- IMAGE GOES HERE
+    flutter.className = "flutter-fall";
+    flutter.style.left = Math.random()*80 + "vw";
+    flutter.style.animationDuration = "6s";
+
+    flutter.onclick = () => {
+        document.getElementById("popup").classList.add("show");
+        document.getElementById("overlay").classList.add("show");
+    };
+
+    document.body.appendChild(flutter);
+    setTimeout(() => flutter.remove(), 7000);
+}
+
+function createLoveNote() {
+    const note = document.createElement("div");
+    note.className = "note";
+    note.innerText = loveNotes[Math.floor(Math.random()*loveNotes.length)];
+    note.style.left = (20 + Math.random()*60) + "vw";
+    note.style.top = (40 + Math.random()*20) + "vh";
+    document.body.appendChild(note);
+    setTimeout(() => note.remove(), 6000);
+}
+
+setInterval(createFlower, 400);
+setInterval(createFluttershy, 5000);
+setInterval(createLoveNote, 2500);
+</script>
+
+</body>
+</html>
